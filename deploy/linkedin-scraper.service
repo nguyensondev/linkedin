@@ -1,0 +1,40 @@
+[Unit]
+Description=LinkedIn Job Scraper Service
+Documentation=https://github.com/your-repo/linkedin-scraper
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=scraper
+Group=scraper
+WorkingDirectory=/opt/linkedin-scraper
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=10
+StandardOutput=append:/opt/linkedin-scraper/logs/scraper.log
+StandardError=append:/opt/linkedin-scraper/logs/scraper-error.log
+
+# Environment variables
+Environment=NODE_ENV=production
+Environment=PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+Environment=PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/linkedin-scraper
+CapabilityBoundingSet=
+
+# Resource limits
+LimitNOFILE=1024
+LimitNPROC=512
+
+# Automatic restart configuration
+StartLimitInterval=60
+StartLimitBurst=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+{
+  "name": "linkedin",
+  "version": "1.0.0",
+  "description": "Tool scrape LinkedIn jobs theo skill và location",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "linkedin",
+    "scraper",
+    "jobs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "node-cron": "^3.0.3",
+    "node-telegram-bot-api": "^0.66.0",
+    "puppeteer": "^21.5.0"
+  }
+}
